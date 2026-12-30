@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center mb-5">
+  <h1 class="fw-bold">QSoft <span style="color:var(--accent)">Utilities</span></h1>
+  <p class="lead">Shorten links. Generate QR codes. Manage them from one dashboard.</p>
+</div>
+<div class="row g-4">
+  <div class="col-md-4"><div class="qs-card p-4"><h5>URL Shortener</h5><p class="small">Turn long links into clean short ones.</p><a class="btn btn-qs btn-sm" href="{{ url_for('url_shortner') }}">Try it</a></div></div>
+  <div class="col-md-4"><div class="qs-card p-4"><h5>QR Generator</h5><p class="small">Any text or URL → scannable QR code.</p><a class="btn btn-qs btn-sm" href="{{ url_for('qr_generator') }}">Generate</a></div></div>
+  <div class="col-md-4"><div class="qs-card p-4"><h5>Dashboard</h5><p class="small">Track your links and click counts.</p><a class="btn btn-qs btn-sm" href="{{ url_for('dashboard') }}">Open</a></div></div>
+</div>
+{% endblock %}

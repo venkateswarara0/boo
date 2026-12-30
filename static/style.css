@@ -1,0 +1,20 @@
+:root{
+  --bg:#f4fbfb; --surface:#ffffff; --text:#0b3b3b; --accent:#14b8a6;
+  --accent-2:#2dd4bf; --border:#d5f0ee;
+}
+[data-theme="dark"]{
+  --bg:#0a1f1f; --surface:#102b2b; --text:#c9fff5; --accent:#2dd4bf;
+  --accent-2:#5eead4; --border:#1e4444;
+}
+body{background:var(--bg);color:var(--text);transition:background .3s,color .3s;}
+.qs-nav{background:var(--surface);border-bottom:1px solid var(--border);}
+.navbar-brand span{color:var(--accent);}
+.btn-qs{background:var(--accent);color:#04201e;border:none;}
+.btn-qs:hover{background:var(--accent-2);}
+.btn-qs-outline{border:1px solid var(--accent);color:var(--accent);}
+.qs-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  box-shadow:0 4px 24px rgba(20,184,166,.08);transition:transform .25s;}
+.qs-card:hover{transform:translateY(-4px);}
+.qs-fade{animation:qs-fade .5s ease both;}
+@keyframes qs-fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.qs-foot{color:var(--text);opacity:.7;}

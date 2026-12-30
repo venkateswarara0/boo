@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-7">
+  <div class="qs-card p-4">
+    <h4>URL Shortener</h4>
+    <form method="post" class="d-flex gap-2 mt-3">
+      <input class="form-control" name="long_url" placeholder="https://example.com/very/long/path" required>
+      <button class="btn btn-qs">Shorten</button>
+    </form>
+    {% if short_url %}
+      <div class="alert alert-success mt-3">Short URL: <a href="{{ short_url }}">{{ short_url }}</a></div>
+    {% endif %}
+  </div>
+</div></div>
+{% endblock %}

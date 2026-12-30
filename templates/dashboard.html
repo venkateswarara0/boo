@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h4 class="mb-3">Your Links</h4>
+{% if urls %}
+<table class="table table-hover qs-card p-2">
+  <thead><tr><th>Short</th><th>Long URL</th><th>Clicks</th></tr></thead>
+  <tbody>
+  {% for u in urls %}
+    <tr>
+      <td><a href="/r/{{ u.code }}">/r/{{ u.code }}</a></td>
+      <td class="text-truncate" style="max-width:340px">{{ u.long_url }}</td>
+      <td>{{ u.clicks }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="text-muted">No links yet. <a href="{{ url_for('url_shortner') }}">Shorten one</a>.</p>
+{% endif %}
+
+<h4 class="mt-5 mb-3">Your QR Codes</h4>
+{% if qrs %}
+<div class="row g-3">
+  {% for q in qrs %}
+    <div class="col-md-3">
+      <div class="qs-card p-3 text-center">
+        <img src="{{ url_for('static', filename='qrcodes/' ~ q.filename) }}" width="120" alt="QR">
+        <p class="small text-truncate mt-2" title="{{ q.data }}">{{ q.data }}</p>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">No QR codes yet. <a href="{{ url_for('qr_generator') }}">Generate one</a>.</p>
+{% endif %}
+{% endblock %}
